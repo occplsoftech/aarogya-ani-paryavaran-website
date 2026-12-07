@@ -1,0 +1,8 @@
+{
+  "name": "aarogya-ani-paryavaran-website",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual (Marathi and English) static website for Aarogya ani Paryavaran Social Welfare Foundation.",
+  "scripts": { "build": "node build.mjs", "serve": "node serve.mjs" },
+  "engines": { "node": ">=18" }
+}
