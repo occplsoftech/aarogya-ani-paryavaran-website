@@ -28,9 +28,12 @@ for (const lang of ['mr', 'en']) {
     const file = page.slug === '404' ? join(OUT, base, '404.html') : join(OUT, url(page.slug), 'index.html');
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, html);
-    if (page.slug !== '404') urls.push(url(page.slug));
+    if (page.slug !== '404') urls.push(page.slug ? `${page.slug}/` : '');
   }
 }
 writeFileSync(join(OUT, 'robots.txt'), LIVE ? `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+const links = (p) => [['mr', p], ['en', `en/${p}`], ['x-default', p]].map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${u}"/>`).join('');
+const slugs = [...new Set(urls)];
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${
+  ['', 'en/'].flatMap((l) => slugs.map((p) => `  <url><loc>${SITE_URL}/${l}${p}</loc>${links(p)}</url>`)).join('\n')}\n</urlset>\n`);
 console.log(`Built ${urls.length} pages (${LIVE ? 'PUBLIC' : 'preview, noindex'})`);

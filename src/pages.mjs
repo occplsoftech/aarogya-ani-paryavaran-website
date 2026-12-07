@@ -15,12 +15,13 @@ const steps = (items) => `<ol class="steps">${items.map(([h, p]) => `<li><strong
 
 export const pages = [
 { slug: '', home: true, title: ['मुख्यपृष्ठ', 'Home'],
-  desc: ['इयत्ता ६ वी ते १२ वीच्या मुलींसाठी मोफत सॅनिटरी पॅड, जनजागृती आणि सॅनिटरी कचऱ्याची शास्त्रीय विल्हेवाट.', 'Free sanitary pads, menstrual health awareness and scientific sanitary waste disposal for girls in classes 6 to 12.'],
+  seo: ['मुलींसाठी मोफत सॅनिटरी पॅड', 'Free sanitary pads for school girls'],
+  desc: ['इयत्ता ६ वी ते १२ वीच्या मुलींसाठी मोफत सॅनिटरी पॅड, मासिक पाळीविषयी जनजागृती आणि सॅनिटरी कचऱ्याची शास्त्रीय विल्हेवाट. कोकण विभागातील स्मार्ट मैत्रीण प्रोजेक्ट.', 'Free sanitary pads, menstrual health awareness and scientific sanitary waste disposal for girls in classes 6 to 12. Smart Maitrin Project, Konkan, Maharashtra.'],
   body: ({ t, url }) => `<div class="banner"><div class="wrap"><div class="txt">
 <h1>${t('मासिक पाळीमुळे एकाही मुलीची शाळा सुटू नये', 'No girl should miss school because of her period')}</h1>
 <p>${t('स्मार्ट मैत्रीण प्रोजेक्ट अंतर्गत आम्ही इयत्ता ६ वी ते १२ वीच्या मुलींसाठी मोफत सॅनिटरी पॅड, मासिक पाळीविषयी जनजागृती आणि वापरलेल्या पॅडची शास्त्रीय विल्हेवाट यावर काम करतो.', 'Through the Smart Maitrin Project we work on free sanitary pads for girls in classes 6 to 12, awareness about menstrual health, and the scientific disposal of used pads.')}</p>
 <div class="btns"><a class="btn" href="${url('smart-maitrin')}">${t('प्रकल्पाची माहिती', 'About the project')}</a><a class="btn alt" href="${url('contact')}?type=school">${t('शाळेसाठी संपर्क करा', 'Contact us for your school')}</a></div></div>
-<figure><img src="/assets/img/police-session.jpg" width="1400" height="870" alt="${t('मैदानावर उभ्या असलेल्या महिला पोलिसांशी संवाद साधणारे संस्थेचे प्रतिनिधी', 'A foundation representative speaking to a large group of women police personnel outdoors')}"><figcaption>${t('मुंबई पोलीस दलातील महिलांसाठी जनजागृती सत्र', 'Awareness session for women in the Mumbai Police')}</figcaption></figure></div></div>
+<figure><img fetchpriority="high" src="/assets/img/police-session.jpg" width="1400" height="870" alt="${t('मैदानावर उभ्या असलेल्या महिला पोलिसांशी संवाद साधणारे संस्थेचे प्रतिनिधी', 'A foundation representative speaking to a large group of women police personnel outdoors')}"><figcaption>${t('मुंबई पोलीस दलातील महिलांसाठी जनजागृती सत्र', 'Awareness session for women in the Mumbai Police')}</figcaption></figure></div></div>
 <div class="wrap home"><div>
 <section><h2>${t('पहिला टप्पा: कोकण विभाग', 'First phase: Konkan division')}</h2>
 <p>${t('राज्य शैक्षणिक संशोधन व प्रशिक्षण परिषदेने (एससीईआरटी) ३० जून २०२६ च्या पत्राद्वारे २०२६-२७ या वर्षासाठी कोकण विभागातील सर्व जिल्ह्यांत उपक्रम राबविण्यास मान्यता दिली आहे.', 'By a letter dated 30 June 2026, the State Council of Educational Research and Training (SCERT), Maharashtra approved the initiative in all districts of Konkan division for the year 2026-27.')}</p>
@@ -48,7 +49,7 @@ ${figures(t)}${coast(t)}</section>
 
 { slug: 'about', title: ['आमच्याविषयी', 'About us'],
   lead: ['आरोग्य आणि पर्यावरण या दोन्ही प्रश्नांवर एकत्र काम करणारी महाराष्ट्रातील ना-नफा संस्था.', 'A not-for-profit organisation in Maharashtra working on health and the environment together.'],
-  desc: ['संस्थेची ओळख, उद्दिष्टे, संचालक आणि कार्यालये.', 'Who we are, our objectives, directors and offices.'],
+  desc: ['मुंबईतील आरोग्य आणि पर्यावरण सोशल वेलफेअर फाउंडेशन या कलम ८ ना-नफा संस्थेची ओळख, उद्दिष्टे, संचालक आणि कार्यालये.', 'About Aarogya ani Paryavaran Social Welfare Foundation, a Section 8 not-for-profit in Mumbai: our history since 2016, objectives, directors and offices.'],
   body: ({ t, url }) => `<h2 id="who">${t('संस्थेची ओळख', 'Who we are')}</h2>
 <p>${t('आरोग्य आणि पर्यावरण सोशल वेलफेअर फाउंडेशनची स्थापना १८ मार्च २०२५ रोजी कंपनी कायदा, २०१३ च्या कलम ८ अंतर्गत झाली. संस्थेचे उत्पन्न केवळ तिच्या सामाजिक उद्दिष्टांसाठी वापरले जाते; सदस्यांना लाभांश दिला जात नाही.', 'Aarogya ani Paryavaran Social Welfare Foundation was incorporated on 18 March 2025 under Section 8 of the Companies Act, 2013. Its income can be used only for its social objectives, and no dividend is paid to members.')}</p>
 <p>${t('या क्षेत्रातील काम त्याआधीपासूनचे आहे. संस्थेचे संचालक सांगली येथील एका नोंदणीकृत सार्वजनिक न्यासाचे पदाधिकारी होते आणि २०१६ पासून सॅनिटरी पॅड उपलब्धता, जनजागृती व सॅनिटरी कचरा व्यवस्थापनावर काम करत आहेत.', 'The work itself is older. Our directors were office bearers of a registered public trust in Sangli, and have worked on access to sanitary pads, awareness and sanitary waste management since 2016.')}</p>
@@ -69,7 +70,8 @@ ${table([[t('कॉर्पोरेट कार्यालय', 'Corporate o
 
 { slug: 'smart-maitrin', title: ['स्मार्ट मैत्रीण प्रोजेक्ट', 'Smart Maitrin Project'],
   lead: ['शाळेत पॅड मिळण्यापासून वापरलेल्या पॅडच्या सुरक्षित विल्हेवाटीपर्यंत एकच व्यवस्था.', 'One system that runs from getting a pad at school to disposing of it safely.'],
-  desc: ['स्मार्ट मैत्रीण प्रोजेक्ट: व्याप्ती, टप्पे, कचरा व्यवस्थापन आणि एससीईआरटी मान्यतेच्या अटी.', 'Smart Maitrin Project: coverage, stages, waste handling and the conditions of the SCERT approval.'],
+  seo: ['स्मार्ट मैत्रीण प्रोजेक्ट: शाळांमध्ये मोफत पॅड', 'Smart Maitrin Project: free pads in schools'],
+  desc: ['कोकणातील सात जिल्ह्यांत दरमहा १६ मोफत सॅनिटरी पॅड देण्याचा स्मार्ट मैत्रीण प्रोजेक्ट: व्याप्ती, टप्पे, कचरा व्यवस्थापन आणि एससीईआरटी मान्यता.', 'The Smart Maitrin Project plans 16 free sanitary pads a month for girls in seven Konkan districts. See coverage, stages, waste disposal and SCERT approval.'],
   body: ({ t, url }) => `<h2 id="coverage">${t('व्याप्ती', 'Coverage')}</h2>
 <p>${t('पहिला टप्पा कोकण विभागातील सात जिल्ह्यांत आहे. १०.६० लाख मुलींपैकी ३.५५ लाख मुंबईत आणि ७.०५ लाख उर्वरित जिल्ह्यांत आहेत.', 'The first phase covers the seven districts of Konkan division. Of the 10.60 lakh girls, 3.55 lakh are in Mumbai and 7.05 lakh in the other districts.')}</p>${figures(t)}${coast(t)}
 <h2 id="approval">${t('एससीईआरटीची मान्यता', 'SCERT approval')}</h2>
@@ -106,7 +108,8 @@ t('उपक्रमाविषयीच्या प्रत्येक त
 
 { slug: 'court-directions', title: ['सर्वोच्च न्यायालयाचे निर्देश', 'Supreme Court directions'],
   lead: ['डॉ. जया ठाकूर विरुद्ध भारत सरकार व इतर, रिट याचिका (सी) क्र. १०००/२०२२, निकाल ३० जानेवारी २०२६ (2026 INSC 97).', 'Dr. Jaya Thakur v. Government of India and others, Writ Petition (C) No. 1000 of 2022, decided 30 January 2026 (2026 INSC 97).'],
-  desc: ['शाळांमधील मासिक पाळी आरोग्याविषयी सर्वोच्च न्यायालयाचे निर्देश सोप्या भाषेत.', 'The Supreme Court’s directions on menstrual health in schools, in plain language.'],
+  seo: ['शाळेत मोफत पॅड: सर्वोच्च न्यायालयाचे निर्देश २०२६', 'Supreme Court 2026 directions on free pads in schools'],
+  desc: ['डॉ. जया ठाकूर प्रकरणातील सर्वोच्च न्यायालयाचे २०२६ चे निर्देश सोप्या भाषेत: शाळांमध्ये मोफत पॅड, शौचालये, सॅनिटरी कचरा आणि जनजागृती.', 'Jaya Thakur v. Government of India (2026 INSC 97) in plain language: what every school must provide on free pads, toilets, sanitary waste and awareness.'],
   body: ({ t }) => `<h2 id="held">${t('न्यायालयाने काय ठरवले', 'What the Court held')}</h2>
 ${list([
 t('अनुच्छेद २१ मधील जगण्याच्या अधिकारात मासिक पाळीच्या आरोग्याचा अधिकार समाविष्ट आहे.', 'The right to life under Article 21 includes the right to menstrual health.'),
@@ -137,7 +140,8 @@ t('<strong>सीपीसीबी मार्गदर्शक सूचन�
 
 { slug: 'our-work', title: ['आमचे काम', 'Our work'],
   lead: ['२०१६ पासून महापालिका, पोलीस, रेल्वे आणि शिक्षण संस्थांसोबत केलेले काम.', 'Work since 2016 with municipal bodies, police, railways and educational institutions.'],
-  desc: ['पथदर्शी प्रकल्प, जनजागृती मोहिमा, मुंबईतील सर्वेक्षणाचे निष्कर्ष आणि छायाचित्रे.', 'Pilot projects, awareness campaigns, findings from our Mumbai survey, and photographs.'],
+  seo: ['आमचे काम: प्रकल्प व जनजागृती मोहिमा', 'Our work: projects and awareness campaigns'],
+  desc: ['महापालिका, मुंबई पोलीस, रेल्वे व शिक्षण संस्थांसोबतचे मासिक पाळी जनजागृती व सॅनिटरी कचरा प्रकल्प, मुंबई सर्वेक्षणाचे निष्कर्ष आणि छायाचित्रे.', 'Menstrual hygiene and sanitary waste projects with municipal bodies, Mumbai Police and railways, with findings from our Mumbai survey and photographs.'],
   body: ({ t }) => `<h2 id="projects">${t('प्रकल्प', 'Projects')}</h2>
 <h3>${t('पथदर्शी प्रकल्प', 'Pilot projects')}</h3>${list([t('पिंपरी-चिंचवड महानगरपालिका', 'Pimpri-Chinchwad Municipal Corporation'), t('वेंगुर्ला नगरपरिषद', 'Vengurla Municipal Council'), t('नवी मुंबई महानगरपालिका', 'Navi Mumbai Municipal Corporation'), t('कल्याण-डोंबिवली महानगरपालिका', 'Kalyan-Dombivali Municipal Corporation'), t('पुणे महानगरपालिका', 'Pune Municipal Corporation'), t('मुंबई पोलीस', 'Mumbai Police'), t('मुंबई उच्च न्यायालय', 'Bombay High Court')], 'two')}
 <h3>${t('नियमित प्रकल्प', 'Regular projects')}</h3>${list([t('मुंबई पोलीस', 'Mumbai Police'), t('शिक्षण विभाग, बृहन्मुंबई महानगरपालिका (आर सेंट्रल वॉर्ड)', 'Education Department, Brihanmumbai Municipal Corporation (R Central ward)')])}
@@ -158,7 +162,8 @@ ${table([
 
 { slug: 'awareness', title: ['मासिक पाळीविषयी माहिती', 'About periods'],
   lead: ['मासिक पाळी ही नैसर्गिक आहे. त्यात लाज वाटण्यासारखे काही नाही.', 'Periods are natural. There is nothing to be ashamed of.'],
-  desc: ['मुली, पालक आणि शिक्षकांसाठी मासिक पाळी व सॅनिटरी कचऱ्याविषयी सोपी माहिती.', 'Simple information on periods and sanitary waste for girls, parents and teachers.'],
+  seo: ['मासिक पाळी म्हणजे काय? मुली व पालकांसाठी माहिती', 'What is a period? A guide for girls and parents'],
+  desc: ['मासिक पाळी म्हणजे काय, पॅड कसा वापरावा व टाकावा, आणि पालक व शिक्षकांनी काय करावे: सोप्या मराठीत माहिती.', 'What a period is, how to use and dispose of a pad, and how parents and teachers can help. Simple information in English and Marathi.'],
   body: ({ t, url }) => `<h2 id="what">${t('मासिक पाळी म्हणजे काय', 'What is a period')}</h2>
 <p>${t('गर्भाशयाच्या आतील अस्तर दर महिन्याला रक्तासोबत योनीमार्गे शरीराबाहेर येते. यालाच मासिक पाळी म्हणतात. पहिली पाळी साधारण ८ ते १५ वर्षांच्या दरम्यान येते आणि त्यानंतर साधारण २८ दिवसांनी येते. प्रत्येकीचे चक्र थोडे वेगळे असू शकते.', 'About once a month, the inner lining of the uterus leaves the body through the vagina along with some blood. This is a period. The first one usually comes between the ages of 8 and 15, and after that at intervals of about 28 days. Each girl’s cycle can be a little different.')}</p>
 <h2 id="do">${t('आपण काय करू शकतो', 'What we can do')}</h2>
@@ -172,7 +177,7 @@ ${table([[t('ओला कचरा', 'Wet waste'), t('स्वयंपाक�
 
 { slug: 'documents', title: ['कागदपत्रे व नोंदणी', 'Documents and registrations'],
   lead: ['संस्थेची नोंदणी कोणीही संबंधित शासकीय पोर्टलवर तपासू शकते.', 'Anyone can check our registrations on the relevant government portals.'],
-  desc: ['संस्थेचे नोंदणी क्रमांक आणि सार्वजनिक कागदपत्रे.', 'Registration numbers and public documents of the foundation.'],
+  desc: ['संस्थेचे CIN, एनजीओ दर्पण, १२अ व ८०जी नोंदणी क्रमांक, ते कसे तपासावेत आणि डाउनलोड करण्यायोग्य कागदपत्रे.', 'CIN, NGO Darpan, 12A and 80G registration numbers of the foundation, how to verify them, and documents to download.'],
   body: ({ t, url }) => `<h2 id="registrations">${t('नोंदणी', 'Registrations')}</h2>
 ${table([
 [t('नोंदणीकृत नाव', 'Registered name'), 'AAROGYAANIPARYAVARAN SOCIAL WELFARE FOUNDATION'],
@@ -192,7 +197,8 @@ ${list([`<a href="/assets/docs/supreme-court-wpc-1000-2022-extract.pdf">${t('स
 
 { slug: 'support', title: ['सहकार्य करा', 'Support us'],
   lead: ['हा प्रकल्प सीएसआर निधी आणि देणग्यांवर चालतो. शाळा किंवा पालकांकडून पैसे घेतले जात नाहीत.', 'The project runs on CSR funds and donations. Schools and parents are not charged.'],
-  desc: ['शाळा, कंपन्या, देणगीदार आणि स्वयंसेवक कसे सहभागी होऊ शकतात.', 'How schools, companies, donors and volunteers can take part.'],
+  seo: ['सहकार्य करा: सीएसआर, देणगी व स्वयंसेवा', 'Support us: CSR, donations and volunteering'],
+  desc: ['मुलींच्या मासिक पाळी आरोग्यासाठी सीएसआर निधी, ८०जी अंतर्गत देणगी किंवा स्वयंसेवेद्वारे सहभागी व्हा. शाळांसाठीही माहिती.', 'Support menstrual health for school girls in Maharashtra through CSR funding, donations (provisional 80G approval) or volunteering. Information for schools too.'],
   body: ({ t, url }) => `<h2 id="csr">${t('कंपन्या (सीएसआर)', 'Companies (CSR)')}</h2>
 <p>${t('कंपन्या ठरावीक जिल्हा, शाळांचा गट किंवा कामाचा एक भाग प्रायोजित करू शकतात:', 'A company can fund a district, a group of schools, or one part of the work:')}</p>
 ${list([t('सॅनिटरी पॅड व त्यांची वाहतूक', 'Sanitary pads and their transport'), t('व्हेंडिंग मशीन', 'Vending machines'), t('झाकणाचे डबे व संकलन पिशव्या', 'Covered bins and collection bags'), t('शाळांमधील जनजागृती सत्रे', 'Awareness sessions in schools'), t('सॅनिटरी कचरा संकलन व विल्हेवाट', 'Sanitary waste collection and disposal'), t('मुलींसाठी शौचालये', 'Toilets for girls')])}
@@ -207,7 +213,7 @@ ${list([t('सॅनिटरी पॅड व त्यांची वाह�
 <p class="btns"><a class="btn alt" href="${url('contact')}?type=volunteer">${t('स्वयंसेवक व्हा', 'Volunteer with us')}</a></p>` },
 
 { slug: 'contact', title: ['संपर्क', 'Contact'],
-  desc: ['पत्ता, फोन, ईमेल, चौकशी आणि तक्रार निवारण.', 'Address, phone, email, enquiries and complaints.'],
+  desc: ['आरोग्य आणि पर्यावरण फाउंडेशन, बोरीवली (मुंबई) व ठाणे: पत्ता, फोन 99306 13911, ईमेल, शाळांसाठी चौकशी आणि तक्रार निवारण.', 'Contact the foundation in Borivali, Mumbai and Thane: address, phone 99306 13911, email, school enquiries and complaints.'],
   body: ({ t }) => `<h2 id="details">${t('पत्ता व फोन', 'Address and phone')}</h2>
 ${table([
 [t('फोन', 'Phone'), `<a href="tel:+91${ORG.phone}">+91 99306 13911</a>`],
