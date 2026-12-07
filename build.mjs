@@ -7,6 +7,8 @@ import { pages } from './src/pages.mjs';
 import { layout } from './src/layout.mjs';
 
 const SITE_URL = (process.env.SITE_URL || 'https://aarogyaaniparyavaranfoundation.org').replace(/\/$/, '');
+// Sub-folder the site is served from, e.g. /aarogya-ani-paryavaran-website on GitHub Pages. Empty on its own domain.
+const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const LIVE = process.env.SITE_LIVE === '1';
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -21,7 +23,8 @@ for (const lang of ['mr', 'en']) {
   const url = (slug) => base + (slug ? `${slug}/` : '');
   for (const page of pages) {
     const body = page.body({ t, url, lang });
-    const html = layout({ page, body, t, url, lang, version, siteUrl: SITE_URL, live: LIVE });
+    const html = layout({ page, body, t, url, lang, version, siteUrl: SITE_URL, live: LIVE })
+      .replace(/(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`);
     const file = page.slug === '404' ? join(OUT, base, '404.html') : join(OUT, url(page.slug), 'index.html');
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, html);
