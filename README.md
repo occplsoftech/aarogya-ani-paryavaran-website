@@ -6,7 +6,8 @@ Static, bilingual site. Marathi at `/`, English at `/en/`. No dependencies.
 
 - Text: `src/pages.mjs`, each string as `t(Marathi, English)`. Header, footer, last-updated date: `src/layout.mjs`.
 - **Deploy:** every push to `main` publishes to GitHub Pages (`.github/workflows/pages.yml`). Once, the repo owner must set Settings > Pages > Source to "GitHub Actions".
-- **Own domain:** remove `BASE_PATH` and change `SITE_URL` in the workflow, then set the domain in Settings > Pages. Any other web host works too: upload the contents of `dist/`.
+- **Domain:** https://aarogyaaniparyavaran.org (GitHub Pages custom domain, set in Settings > Pages). DNS at GoDaddy: four A records for `@` to GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) and CNAME `www` to `occplsoftech.github.io`. `survey` is the separate school survey app on AWS: do not change it.
+- **Online school survey:** linked as `SURVEY` in `src/pages.mjs` (home, school survey page, support page, privacy).
 
 ## Rules for public content
 
@@ -18,4 +19,4 @@ Static, bilingual site. Marathi at `/`, English at `/en/`. No dependencies.
 
 Page titles and descriptions are `seo` / `title` and `desc` in `src/pages.mjs`. Tags and structured data are in `seo()` in `src/layout.mjs`.
 Verification codes: repository variables `GOOGLE_VERIFICATION` and `BING_VERIFICATION` (Settings > Secrets and variables > Actions > Variables), then re-run the workflow.
-Submit `sitemap.xml` in Google Search Console by hand: on a github.io sub-folder, search engines do not read this site's `robots.txt`.
+Submit `https://aarogyaaniparyavaran.org/sitemap.xml` in Google Search Console.

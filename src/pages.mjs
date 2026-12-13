@@ -1,6 +1,9 @@
 // All page content. Every text is written as t(Marathi, English). Facts come from the foundation's own documents (see README).
 import { ORG } from './layout.mjs';
 
+// Online school survey (separate app). Opened as its own page: it needs the phone's location, and it cannot be embedded.
+const SURVEY = 'https://survey.aarogyaaniparyavaran.org/';
+
 const DISTRICTS = [['पालघर', 'Palghar'], ['ठाणे', 'Thane'], ['मुंबई उपनगर', 'Mumbai Suburban'], ['मुंबई शहर', 'Mumbai City'], ['रायगड', 'Raigad'], ['रत्नागिरी', 'Ratnagiri'], ['सिंधुदुर्ग', 'Sindhudurg']];
 const coast = (t) => `<ol class="coast full">${DISTRICTS.map((d) => `<li>${t(...d)}</li>`).join('')}</ol>`;
 const figures = (t) => `<dl class="figures full">
@@ -20,7 +23,7 @@ export const pages = [
   body: ({ t, url }) => `<div class="banner"><div class="wrap"><div class="txt">
 <h1>${t('मासिक पाळीमुळे एकाही मुलीची शाळा सुटू नये', 'No girl should miss school because of her period')}</h1>
 <p>${t('स्मार्ट मैत्रीण प्रोजेक्ट अंतर्गत आम्ही इयत्ता ६ वी ते १२ वीच्या मुलींसाठी मोफत सॅनिटरी पॅड, मासिक पाळीविषयी जनजागृती आणि वापरलेल्या पॅडची शास्त्रीय विल्हेवाट यावर काम करतो.', 'Through the Smart Maitrin Project we work on free sanitary pads for girls in classes 6 to 12, awareness about menstrual health, and the scientific disposal of used pads.')}</p>
-<div class="btns"><a class="btn" href="${url('smart-maitrin')}">${t('प्रकल्पाची माहिती', 'About the project')}</a><a class="btn alt" href="${url('contact')}?type=school">${t('शाळेसाठी संपर्क करा', 'Contact us for your school')}</a></div></div>
+<div class="btns"><a class="btn" href="${url('smart-maitrin')}">${t('प्रकल्पाची माहिती', 'About the project')}</a><a class="btn alt" href="${url('contact')}?type=school">${t('शाळेसाठी संपर्क करा', 'Contact us for your school')}</a><a class="btn alt" href="${SURVEY}">${t('शाळा सर्वेक्षण ऑनलाइन भरा', 'Fill the school survey online')}</a></div></div>
 <figure><img fetchpriority="high" src="/assets/img/police-session.jpg" width="1400" height="870" alt="${t('मैदानावर उभ्या असलेल्या महिला पोलिसांशी संवाद साधणारे संस्थेचे प्रतिनिधी', 'A foundation representative speaking to a large group of women police personnel outdoors')}"><figcaption>${t('मुंबई पोलीस दलातील महिलांसाठी जनजागृती सत्र', 'Awareness session for women in the Mumbai Police')}</figcaption></figure></div></div>
 <div class="wrap home"><div>
 <section><h2>${t('पहिला टप्पा: कोकण विभाग', 'First phase: Konkan division')}</h2>
@@ -40,7 +43,8 @@ ${figures(t)}${coast(t)}</section>
 <li><time datetime="2026-05-25">${t('२५ मे २०२६', '25 May 2026')}</time>${t('एससीईआरटीच्या गाभा समितीसमोर प्रकल्पाचे सादरीकरण', 'Project presented to the SCERT core committee')}</li>
 <li><time datetime="2026-01-30">${t('३० जानेवारी २०२६', '30 January 2026')}</time><a href="${url('court-directions')}">${t('सर्वोच्च न्यायालयाचा निकाल', 'Supreme Court judgment')}</a></li></ul></div>
 <div class="box"><h2>${t('तुमच्यासाठी', 'Find what you need')}</h2><ul>
-<li><a href="${url('school-survey')}">${t('शाळा: सर्वेक्षण नमुना', 'Schools: survey form')}</a></li>
+<li><a href="${SURVEY}">${t('शाळा: सर्वेक्षण ऑनलाइन भरा', 'Schools: fill the survey online')}</a></li>
+<li><a href="${url('school-survey')}">${t('शाळा: छापण्यायोग्य सर्वेक्षण नमुना', 'Schools: printable survey form')}</a></li>
 <li><a href="${url('awareness')}">${t('विद्यार्थिनी व पालक: मासिक पाळीविषयी माहिती', 'Students and parents: about periods')}</a></li>
 <li><a href="${url('support')}">${t('कंपन्या व देणगीदार: सहकार्य', 'Companies and donors: how to help')}</a></li>
 <li><a href="${url('documents')}">${t('संस्थेची नोंदणी तपासा', 'Check our registrations')}</a></li>
@@ -208,6 +212,7 @@ ${list([t('सॅनिटरी पॅड व त्यांची वाह�
 <div class="notice"><p>${t('या संकेतस्थळावर पैसे स्वीकारले जात नाहीत. देणगी देण्यापूर्वी 99306 13911 या क्रमांकावर फोन करून बँक तपशील व पावतीची खात्री करा.', 'We do not take payments on this website. Before donating, call 99306 13911 to confirm the bank details and your receipt.')}</p></div>
 <h2 id="schools">${t('शाळा', 'Schools')}</h2>
 <p>${t(`कोकण विभागातील शाळा <a href="${url('school-survey')}">सर्वेक्षण नमुना</a> भरून तयार ठेवू शकतात. शाळांची अंतिम निवड डाएट व शिक्षणाधिकारी यांच्या समन्वयाने होते.`, `Schools in Konkan division can fill in the <a href="${url('school-survey')}">survey form</a> and keep it ready. The final choice of schools is made in coordination with DIET and the Education Officer.`)}</p>
+<p class="btns"><a class="btn" href="${SURVEY}">${t('शाळा सर्वेक्षण ऑनलाइन भरा', 'Fill the school survey online')}</a></p>
 <h2 id="volunteer">${t('स्वयंसेवक', 'Volunteers')}</h2>
 <p>${t('सर्वेक्षण, जनजागृती सत्रे आणि जिल्हा समन्वय यासाठी मदतीची गरज आहे.', 'We need help with surveys, awareness sessions and district coordination.')}</p>
 <p class="btns"><a class="btn alt" href="${url('contact')}?type=volunteer">${t('स्वयंसेवक व्हा', 'Volunteer with us')}</a></p>` },
@@ -234,8 +239,13 @@ ${table([
 <p>${t('पॅडचा पुरवठा, गुणवत्ता, कचरा संकलन किंवा आमच्या प्रतिनिधींच्या वर्तनाविषयी तक्रार असल्यास फोन करा किंवा वरील नमुन्यात “तक्रार” निवडा. शाळेचे नाव, तारीख आणि काय घडले ते सांगा. उपक्रमाविषयीच्या तक्रारींची जबाबदारी संस्थेची आहे.', 'For a complaint about pad supply, quality, waste collection or the conduct of our representatives, call us or choose “Complaint” in the form above. Tell us the school, the date and what happened. The foundation is responsible for complaints about the initiative.')}</p>` },
 
 { slug: 'school-survey', title: ['शाळा सर्वेक्षण नमुना', 'School survey form'],
-  desc: ['स्मार्ट मैत्रीण प्रोजेक्टसाठी छापण्यायोग्य शाळा सर्वेक्षण नमुना.', 'Printable school survey form for the Smart Maitrin Project.'],
-  body: ({ t }) => `<div class="noprint"><p>${t('हा नमुना छापून भरा आणि सर्वेक्षकाकडे द्या. विद्यार्थिनींची नावे लिहू नका; फक्त संख्या लिहा.', 'Print this form, fill it in and give it to the surveyor. Do not write students’ names, only numbers.')}</p><p class="btns" style="margin-bottom:1.5rem"><button type="button" class="btn" data-print>${t('नमुना छापा', 'Print form')}</button></p></div>
+  desc: ['स्मार्ट मैत्रीण प्रोजेक्टसाठी शाळा सर्वेक्षण: ऑनलाइन भरा किंवा छापण्यायोग्य नमुना वापरा.', 'School survey for the Smart Maitrin Project: fill it online, or use the printable form.'],
+  body: ({ t }) => `<div class="noprint"><h2 id="online">${t('ऑनलाइन भरा', 'Fill it online')}</h2>
+<p>${t('शाळेतील कर्मचाऱ्यांनी शाळेच्या आवारात असताना मोबाइलवर हा नमुना भरावा. तुमची शाळा शोधा, शाळेचे स्थान नोंदवा आणि इयत्ता ६ वी ते १२ वीच्या मुलींची संख्या भरा. फोन स्थान (लोकेशन) विचारेल तेव्हा परवानगी द्या.', 'School staff should fill this in on a mobile phone while at the school. Find your school, record its location and enter the number of girls in classes 6 to 12. Allow location when your phone asks.')}</p>
+<p class="btns"><a class="btn" href="${SURVEY}">${t('सर्वेक्षण ऑनलाइन भरा', 'Fill the survey online')}</a></p>
+<p class="note">${t('ऑनलाइन नमुन्यात भरणाऱ्याचे नाव, मोबाइल नंबर आणि आधारचे फक्त शेवटचे ४ अंक घेतले जातात. विद्यार्थिनींची नावे घेतली जात नाहीत.', 'The online form asks for the name and mobile number of the person filling it and only the last 4 digits of their Aadhaar. It does not ask for any student’s name.')}</p>
+<h2 id="print">${t('छापण्यायोग्य नमुना', 'Printable form')}</h2>
+<p>${t('हा नमुना छापून भरा आणि सर्वेक्षकाकडे द्या. विद्यार्थिनींची नावे लिहू नका; फक्त संख्या लिहा.', 'Print this form, fill it in and give it to the surveyor. Do not write students’ names, only numbers.')}</p><p class="btns" style="margin-bottom:1.5rem"><button type="button" class="btn alt" data-print>${t('नमुना छापा', 'Print form')}</button></p></div>
 <table class="survey full"><tbody>${[
 t('दिनांक व वेळ', 'Date and time'), t('शाळेचे नाव, पत्ता व फोन', 'School name, address and phone'), t('शाळा व्यवस्थापकाचे नाव व मोबाइल', 'Name and mobile of school manager'),
 t('शाळेतील एकूण वर्ग', 'Total classes in the school'), t('इयत्ता ६ वी ते १२ वीचे वर्ग', 'Classes from 6 to 12'), t('इयत्ता ६ वी ते १२ वीच्या मुलींची संख्या', 'Number of girls in classes 6 to 12'),
@@ -250,6 +260,7 @@ t('इतर माहिती', 'Other information'), t('माहिती �
 <p>${t('हे आरोग्य आणि पर्यावरण सोशल वेलफेअर फाउंडेशन या स्वयंसेवी संस्थेचे संकेतस्थळ आहे. ते महाराष्ट्र शासन, भारत सरकार किंवा एससीईआरटी यांचे संकेतस्थळ नाही. न्यायालयीन निकाल व नियमांचे सारांश माहितीसाठी आहेत; अधिकृत मजकूर मूळ कागदपत्रांतच पाहावा.', 'This is the website of Aarogya ani Paryavaran Social Welfare Foundation, an NGO. It is not a website of the Government of Maharashtra, the Government of India or SCERT. Summaries of judgments and rules are for information; please rely on the original documents for the official text.')}</p>
 <h2 id="privacy">${t('गोपनीयता', 'Privacy')}</h2>
 <p>${t('हे संकेतस्थळ तुमची माहिती साठवत नाही आणि जाहिरात किंवा ट्रॅकिंग कुकीज वापरत नाही. चौकशी नमुना तुमच्या स्वतःच्या ईमेल ॲपमध्ये संदेश तयार करतो. अक्षरांचा आकार व रंगसंगतीची निवड फक्त तुमच्या ब्राउझरमध्ये राहते. फॉन्ट Google Fonts वरून येतात, त्यामुळे तुमचा आयपी पत्ता Google कडे जातो.', 'This website does not store your information and uses no advertising or tracking cookies. The enquiry form prepares a message in your own email app. Your text size and contrast choices stay in your browser. Fonts are loaded from Google Fonts, so Google receives your IP address.')}</p>
+<p>${t(`ऑनलाइन शाळा सर्वेक्षण (<a href="${SURVEY}">survey.aarogyaaniparyavaran.org</a>) हे स्वतंत्र ॲप आहे. ते शाळेची माहिती, शाळेचे स्थान, मुलींची संख्या आणि भरणाऱ्याचे नाव, भूमिका, मोबाइल नंबर व आधारचे शेवटचे ४ अंक साठवते. ही माहिती फक्त प्रकल्पासाठी वापरली जाते, संस्थेच्या अधिकृत सदस्यांनाच दिसते आणि ॲमेझॉन वेब सर्व्हिसेसच्या सिडनी (ऑस्ट्रेलिया) येथील सर्व्हरवर साठवली जाते.`, `The online school survey (<a href="${SURVEY}">survey.aarogyaaniparyavaran.org</a>) is a separate app. It stores school details, the school’s location, the number of girls, and the name, role, mobile number and last 4 Aadhaar digits of the person filling it. This information is used only for the project, is seen only by authorised members of the foundation, and is stored on Amazon Web Services servers in Sydney, Australia.`)}</p>
 <h2 id="accessibility">${t('सुलभता', 'Accessibility')}</h2>
 <p>${t('वरच्या पट्टीतून अक्षरांचा आकार, गडद रंगसंगती व भाषा बदलता येते. संकेतस्थळ कीबोर्डने वापरता येते. काही अडचण आल्यास आम्हाला कळवा.', 'You can change text size, contrast and language from the top bar, and use the site with a keyboard. If something does not work for you, please tell us.')}</p>` },
 

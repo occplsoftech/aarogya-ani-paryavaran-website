@@ -6,7 +6,7 @@ import { join, dirname } from 'node:path';
 import { pages } from './src/pages.mjs';
 import { layout } from './src/layout.mjs';
 
-const SITE_URL = (process.env.SITE_URL || 'https://aarogyaaniparyavaranfoundation.org').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://aarogyaaniparyavaran.org').replace(/\/$/, '');
 // Sub-folder the site is served from, e.g. /aarogya-ani-paryavaran-website on GitHub Pages. Empty on its own domain.
 const BASE_PATH = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const LIVE = process.env.SITE_LIVE === '1';
