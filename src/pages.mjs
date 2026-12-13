@@ -239,7 +239,9 @@ ${table([
 <p>${t('पॅडचा पुरवठा, गुणवत्ता, कचरा संकलन किंवा आमच्या प्रतिनिधींच्या वर्तनाविषयी तक्रार असल्यास फोन करा किंवा वरील नमुन्यात “तक्रार” निवडा. शाळेचे नाव, तारीख आणि काय घडले ते सांगा. उपक्रमाविषयीच्या तक्रारींची जबाबदारी संस्थेची आहे.', 'For a complaint about pad supply, quality, waste collection or the conduct of our representatives, call us or choose “Complaint” in the form above. Tell us the school, the date and what happened. The foundation is responsible for complaints about the initiative.')}</p>` },
 
 { slug: 'school-survey', title: ['शाळा सर्वेक्षण नमुना', 'School survey form'],
-  desc: ['स्मार्ट मैत्रीण प्रोजेक्टसाठी शाळा सर्वेक्षण: ऑनलाइन भरा किंवा छापण्यायोग्य नमुना वापरा.', 'School survey for the Smart Maitrin Project: fill it online, or use the printable form.'],
+  seo: ['शाळा सर्वेक्षण ऑनलाइन भरा: इयत्ता ६ ते १२ मधील मुली', 'Fill the school survey online: girls in classes 6 to 12'],
+  desc: ['स्मार्ट मैत्रीण प्रोजेक्टसाठी शाळा सर्वेक्षण: शाळेचे स्थान आणि इयत्ता ६ ते १२ मधील मुलींची संख्या फोनवरून ऑनलाइन भरा, किंवा छापण्यायोग्य नमुना वापरा.',
+    'School survey for the Smart Maitrin Project: record the school\'s location and the number of girls in classes 6 to 12 online from a phone, or use the printable form.'],
   body: ({ t }) => `<div class="noprint"><h2 id="online">${t('ऑनलाइन भरा', 'Fill it online')}</h2>
 <p>${t('शाळेतील कर्मचाऱ्यांनी शाळेच्या आवारात असताना मोबाइलवर हा नमुना भरावा. तुमची शाळा शोधा, शाळेचे स्थान नोंदवा आणि इयत्ता ६ वी ते १२ वीच्या मुलींची संख्या भरा. फोन स्थान (लोकेशन) विचारेल तेव्हा परवानगी द्या.', 'School staff should fill this in on a mobile phone while at the school. Find your school, record its location and enter the number of girls in classes 6 to 12. Allow location when your phone asks.')}</p>
 <p class="btns"><a class="btn" href="${SURVEY}">${t('सर्वेक्षण ऑनलाइन भरा', 'Fill the survey online')}</a></p>
@@ -258,7 +260,8 @@ t('सध्या सॅनिटरी कचरा कोठे ठेवत�
 t('इतर माहिती', 'Other information'), t('माहिती देणाऱ्याचे नाव, सही व शिक्का', 'Name, signature and seal for the school'), t('सर्वेक्षकाचे नाव व सही', 'Name and signature of surveyor')].map((r, i) => `<tr><th scope="row">${t(String(i + 1).replace(/\d/g, (d) => '०१२३४५६७८९'[d]), i + 1)}. ${r}</th><td></td></tr>`).join('')}</tbody></table>` },
 
 { slug: 'policies', title: ['गोपनीयता व अस्वीकरण', 'Privacy and disclaimer'],
-  desc: ['संकेतस्थळाची गोपनीयता, अस्वीकरण आणि सुलभता.', 'Privacy, disclaimer and accessibility of this website.'],
+  desc: ['आम्ही कोणती माहिती गोळा करतो, ती कुठे ठेवली जाते, ऑनलाइन शाळा सर्वेक्षणाची माहिती, तसेच संकेतस्थळाचे अस्वीकरण आणि सुलभता.',
+    'What information we collect and where it is kept, including the online school survey, plus this website\'s disclaimer and accessibility.'],
   body: ({ t }) => `<h2 id="disclaimer">${t('अस्वीकरण', 'Disclaimer')}</h2>
 <p>${t('हे आरोग्य आणि पर्यावरण सोशल वेलफेअर फाउंडेशन या स्वयंसेवी संस्थेचे संकेतस्थळ आहे. ते महाराष्ट्र शासन, भारत सरकार किंवा एससीईआरटी यांचे संकेतस्थळ नाही. न्यायालयीन निकाल व नियमांचे सारांश माहितीसाठी आहेत; अधिकृत मजकूर मूळ कागदपत्रांतच पाहावा.', 'This is the website of Aarogya ani Paryavaran Social Welfare Foundation, an NGO. It is not a website of the Government of Maharashtra, the Government of India or SCERT. Summaries of judgments and rules are for information; please rely on the original documents for the official text.')}</p>
 <h2 id="privacy">${t('गोपनीयता', 'Privacy')}</h2>

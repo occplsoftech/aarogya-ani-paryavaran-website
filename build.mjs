@@ -3,6 +3,7 @@
 // SITE_LIVE=1 node build.mjs   public build (only after SCERT has given written permission for publicity, see README)
 import { writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { execSync } from 'node:child_process';
 import { pages } from './src/pages.mjs';
 import { layout } from './src/layout.mjs';
 
@@ -34,6 +35,9 @@ for (const lang of ['mr', 'en']) {
 writeFileSync(join(OUT, 'robots.txt'), LIVE ? `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 const links = (p) => [['mr', p], ['en', `en/${p}`], ['x-default', p]].map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${u}"/>`).join('');
 const slugs = [...new Set(urls)];
+// Date of the last change to the site's content, so search engines know when to look again.
+const lastmod = (() => { try { return execSync('git log -1 --format=%cs -- src assets', { encoding: 'utf8' }).trim(); } catch { return ''; } })()
+  || new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${
-  ['', 'en/'].flatMap((l) => slugs.map((p) => `  <url><loc>${SITE_URL}/${l}${p}</loc>${links(p)}</url>`)).join('\n')}\n</urlset>\n`);
+  ['', 'en/'].flatMap((l) => slugs.map((p) => `  <url><loc>${SITE_URL}/${l}${p}</loc><lastmod>${lastmod}</lastmod>${links(p)}</url>`)).join('\n')}\n</urlset>\n`);
 console.log(`Built ${urls.length} pages (${LIVE ? 'PUBLIC' : 'preview, noindex'})`);
