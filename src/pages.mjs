@@ -244,6 +244,9 @@ ${table([
 <p>${t('शाळेतील कर्मचाऱ्यांनी शाळेच्या आवारात असताना मोबाइलवर हा नमुना भरावा. तुमची शाळा शोधा, शाळेचे स्थान नोंदवा आणि इयत्ता ६ वी ते १२ वीच्या मुलींची संख्या भरा. फोन स्थान (लोकेशन) विचारेल तेव्हा परवानगी द्या.', 'School staff should fill this in on a mobile phone while at the school. Find your school, record its location and enter the number of girls in classes 6 to 12. Allow location when your phone asks.')}</p>
 <p class="btns"><a class="btn" href="${SURVEY}">${t('सर्वेक्षण ऑनलाइन भरा', 'Fill the survey online')}</a></p>
 <p class="note">${t('ऑनलाइन नमुन्यात भरणाऱ्याचे नाव, मोबाइल नंबर आणि आधारचे फक्त शेवटचे ४ अंक घेतले जातात. विद्यार्थिनींची नावे घेतली जात नाहीत.', 'The online form asks for the name and mobile number of the person filling it and only the last 4 digits of their Aadhaar. It does not ask for any student’s name.')}</p>
+<h2 id="verify">${t('संस्थेच्या टीमसाठी: शाळा पडताळणी', 'For the foundation team: verify schools')}</h2>
+<p>${t('शाळांनी पाठवलेली माहिती तपासणे, ती योग्य असल्याचे नोंदवणे (Checked) किंवा कारणासह नाकारणे (Rejected) आणि एक्सेल डाउनलोड करणे यासाठी संस्थेच्या अधिकृत सदस्यांनी साइन इन करावे.', 'Authorised members of the foundation sign in to review what schools have sent, mark entries as checked or reject them with a reason, and download the Excel file.')}</p>
+<p class="btns"><a class="btn alt" href="https://survey.aarogyaaniparyavaran.org/admin" rel="nofollow">${t('टीम साइन इन', 'Team sign in')}</a></p>
 <h2 id="print">${t('छापण्यायोग्य नमुना', 'Printable form')}</h2>
 <p>${t('हा नमुना छापून भरा आणि सर्वेक्षकाकडे द्या. विद्यार्थिनींची नावे लिहू नका; फक्त संख्या लिहा.', 'Print this form, fill it in and give it to the surveyor. Do not write students’ names, only numbers.')}</p><p class="btns" style="margin-bottom:1.5rem"><button type="button" class="btn alt" data-print>${t('नमुना छापा', 'Print form')}</button></p></div>
 <table class="survey full"><tbody>${[
